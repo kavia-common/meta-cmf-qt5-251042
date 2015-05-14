@@ -1,4 +1,13 @@
 FILESEXTRAPATHS_prepend := "${THISDIR}/${PN}-${PV}:"
+
+# if DLNA is disabled, we use plain qtwebkit, with no RMF depends, and we disable DLNA in the patches
+# if playersinkbin (generic mediaplayersink) is disabled, we depend on SoC mediaplayersink
+DLNA_DEPENDS = "rmfgeneric"
+
 SRC_URI += " \
-    file://0002-RDKCMF-963-generate-qtwebkit-patch-from-vanilla-OSS-.patch \
-"
+	file://0002-RDKCMF-963-generate-qtwebkit-patch-from-vanilla-OSS-.patch \
+	"
+DEPENDS += "${@base_contains('DISTRO_FEATURES', 'rdk-dlna', '${DLNA_DEPENDS}', '', d)}"
+EXTRA_QMAKEVARS_PRE += "${@base_contains('DISTRO_FEATURES', 'rdk-dlna', 'DEFINES+=ENABLE_DLNA_VIDEO_PLAYER', '', d)}"
+PACKAGECONFIG = "gstreamer010"
+DEPENDS_remove = "qtdeclarative"
