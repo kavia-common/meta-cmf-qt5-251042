@@ -1,1 +1,0 @@
-export RDK_PROJECT_ROOT_PATH="${S}"
