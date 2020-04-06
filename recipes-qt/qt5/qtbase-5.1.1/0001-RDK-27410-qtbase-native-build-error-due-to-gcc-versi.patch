@@ -1,0 +1,35 @@
+From fce9969469abe5dc2eeb85b30a6197707238370b Mon Sep 17 00:00:00 2001
+From: mselva006c <mani_selvaraj@comcast.com>
+Date: Fri, 7 Feb 2020 19:35:20 +0000
+Subject: [PATCH] RDK-27410: qtbase-native build error due to gcc version
+ update
+
+Reason for change: The "has_trivial_default_constructor" api is replaced by "is_trivially_default_constructible" from gcc-7
+Test Procedure: Build qtbase-native
+Risks: Low
+
+Change-Id: I439dd5c086b5aea201192a1bb4c19e57d7a18be4
+Signed-off-by: mselva006c <mani_selvaraj@comcast.com>
+---
+ qtbase-opensource-src-5.1.1/src/corelib/thread/qmutex_linux.cpp | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git qtbase-opensource-src-5.1.1/src/corelib/thread/qmutex_linux.cpp qtbase-opensource-src-5.1.1/src/corelib/thread/qmutex_linux.cpp
+index 24d89030d..cb1f8429b 100644
+--- qtbase-opensource-src-5.1.1/src/corelib/thread/qmutex_linux.cpp
++++ qtbase-opensource-src-5.1.1/src/corelib/thread/qmutex_linux.cpp
+@@ -60,7 +60,11 @@
+ 
+ static void checkElapsedTimerIsTrivial()
+ {
++#if defined(__GNUC__) && (__GNUC__ >= 7)
++    Q_STATIC_ASSERT(std::is_trivially_default_constructible<QT_PREPEND_NAMESPACE(QElapsedTimer)>::value);
++#else
+     Q_STATIC_ASSERT(std::has_trivial_default_constructor<QT_PREPEND_NAMESPACE(QElapsedTimer)>::value);
++#endif
+ }
+ 
+ #else
+-- 
+2.17.1
+
