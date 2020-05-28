@@ -1,0 +1,30 @@
+From d42d41c3384378ebeb4764a1c02ad7e1247262ed Mon Sep 17 00:00:00 2001
+From: Moorthy Baskar <moorthy.bs@ltts.com>
+Date: Fri, 13 Nov 2020 05:22:14 +0000
+Subject: [PATCH] GLdouble conflict declaration fix
+
+This issue causes in ARM architecture platforms.
+QT considers GLdouble as a float, instead of a double so,
+the typedefs has conflict.
+
+Signed-off-by: Moorthy Baskar <moorthy.bs@ltts.com>
+---
+ src/gui/opengl/qopengl.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/gui/opengl/qopengl.h b/src/gui/opengl/qopengl.h
+index 6e8be668..524e1860 100644
+--- a/src/gui/opengl/qopengl.h
++++ b/src/gui/opengl/qopengl.h
+@@ -94,7 +94,7 @@ typedef char GLchar;
+ #   define GL_DOUBLE GL_FLOAT
+ #  endif
+ #  ifndef GLdouble
+-typedef GLfloat GLdouble;
++typedef double GLdouble;
+ #  endif
+ # endif // Q_OS_MAC
+ #else
+-- 
+2.17.1
+
