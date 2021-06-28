@@ -9,9 +9,6 @@ SRC_URI += " \
     http://download.qt.io/archive/qt/${QT_VERSION_DIR}/${QT_VERSION}/submodules/${QT_MODULE}-opensource-src-${QT_VERSION}.tar.xz \
     file://0001-RDKCMF-963-generate-qtbase-patch-from-vanilla-OSS-qt.patch \
 "
-SRC_URI_append_dunfell = " \
-    file://0001-RDK-27410-qtbase-native-build-error-due-to-gcc-versi.patch \
-"
 SRC_URI_append_arm = " \
     file://0003-GLdouble-conflict-declaration-fix.patch \
 "
